@@ -14,3 +14,5 @@ chainspec_federated_authority_config = "res/perfnet/federated-authority-config.j
 chainspec_system_parameters_config = "res/perfnet/system-parameters-config.json"
 chainspec_permissioned_candidates_config = "res/perfnet/permissioned-candidates-config.json"
 chainspec_registered_candidates_addresses = "res/perfnet/registered-candidates-addresses.json"
+
+storage_cache_size = 100000
