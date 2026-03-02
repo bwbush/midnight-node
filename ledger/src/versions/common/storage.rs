@@ -88,6 +88,7 @@ pub fn init_storage_paritydb<P: AsRef<Path>>(
 			.unwrap_or_else(|_| panic!("Failed to create dir {}", dir.as_ref().display()));
 
 		let db = ParityDb::<sha2::Sha256>::open(dir.as_ref());
+		log::info!("Initializing ParityDb storage with cache_size={}", cache_size);
 		Storage::new(cache_size, db)
 	});
 	if res.is_err() {
