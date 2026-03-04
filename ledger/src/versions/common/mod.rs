@@ -170,7 +170,9 @@ where
 		if let Some(storage) = maybe_storage {
 			let res = set_default_storage(|| {
 				let db = ParityDb::<sha2::Sha256>::open(storage.0.db_path.as_path());
-				Storage::new(storage.0.cache_size, db)
+				let cache_size = 10_000;
+				log::warn!("Initializing ParityDb storage with cache_size={}", cache_size);
+				Storage::new(cache_size, db)
 			});
 			if res.is_err() {
 				log::warn!("Warning: Failed to set default storage: {res:?}");
