@@ -78,7 +78,7 @@ where
 pub fn init_storage_paritydb<P: AsRef<Path>>(
 	dir: P,
 	genesis_state: &[u8],
-	cache_size: usize,
+	_cache_size: usize,
 ) -> Vec<u8> {
 	use super::base_crypto_local::signatures::Signature;
 	use super::ledger_storage_local::{Storage, db::ParityDb, storage::set_default_storage};
@@ -88,6 +88,7 @@ pub fn init_storage_paritydb<P: AsRef<Path>>(
 			.unwrap_or_else(|_| panic!("Failed to create dir {}", dir.as_ref().display()));
 
 		let db = ParityDb::<sha2::Sha256>::open(dir.as_ref());
+		let cache_size = 10_000;
 		log::info!("Initializing ParityDb storage with cache_size={}", cache_size);
 		Storage::new(cache_size, db)
 	});
