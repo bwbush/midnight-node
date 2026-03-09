@@ -12,6 +12,7 @@
       in pkgs.mkShell {
         packages = with pkgs; [
            earthly rustup clang pkg-config zlib
+           openssl.dev
         ] ++ (if isDarwin
           then with pkgs.darwin; [ libiconv apple_sdk.frameworks.SystemConfiguration apple_sdk.frameworks.Security ]
           else []);
